@@ -1,7 +1,7 @@
 WPR Trace Analysis Skills — Setup Guide
 ========================================
 
-These skills (wpr-cpu-analysis, wpr-cpu-comparison, wpr-io-analysis, wpr-allocation-analysis)
+These skills (wpr-cpu-analysis, wpr-cpu-comparison, wpr-io-analysis)
 require the WPA MCP server to query ETL trace data. Follow these steps to set up.
 
 1. Install WPA (Windows Performance Analyzer)
@@ -80,15 +80,9 @@ wpr-io-analysis:
   - Symbols not required for I/O analysis
   - Focus on slow I/O, PAGEIOLATCH/WRITELOG waits, offset/size cross-check
 
-wpr-allocation-analysis:
-  - Uses diag-perf MCP server (separate from WPA MCP)
-  - Requires GC AllocationTick events in the trace
-  - CPU-only traces will have no allocation data
-
 5. Troubleshooting
 -------------------
 - "No traces loaded": WPA is not open or ETL not loaded — open the trace first
 - Functions show as "?": Symbols not loaded — load symbols in WPA
 - MCP connection fails: Ensure wpa-mcp.exe is running and the instance
   index matches the WPA window you want to query
-- Allocation data empty: Trace was collected without GC providers

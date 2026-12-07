@@ -139,7 +139,7 @@ sqlcsi/
   - `msdata` / `csswiki` — for `source-search` and CSS Wiki TSG lookup
   - `tavily` — for `docs-lookup` web search (see [Tavily Setup](#tavily-web-search-mcp-setup) below)
   - `bluebird-mcp-*` — engine source code search per release branch: `bluebird-mcp-sql` (master), `bluebird-mcp-2025`, `bluebird-mcp-2022`, `bluebird-mcp-2019`, `bluebird-mcp-2017`, `bluebird-mcp-2016`
-  - `diag-perf` / `wpa` — for WPR/ETL trace analysis (`wpr-trace-analysis`)
+  - `wpa` — for WPR/ETL trace analysis (`wpr-trace-analysis`)
   - Optional: `mssql`, `enghub`, `azure-mcp`, `SqlOps`, `icm-prod`
 
 ## Tavily Web Search MCP Setup

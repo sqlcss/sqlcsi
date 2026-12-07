@@ -30,6 +30,39 @@ All HTML reports use Catppuccin Mocha dark theme:
 
 If any MCP tool call fails, stop and return the error. Do NOT retry silently.
 
+## Azure DevOps MCP Routing
+
+This workspace configures several instances of `@azure-devops/mcp` that expose
+identically named tools. VS Code may assign opaque numeric suffixes to their
+internal tool names. Those suffixes are not semantic and may change after a
+reload.
+
+- Never infer the Azure DevOps organization from an internal MCP tool suffix.
+- Use the server-to-organization mapping in `.vscode/mcp.json` as the source of
+  truth:
+  - `csswiki` -> `Supportability`
+  - `msdata` -> `msdata`
+  - `sqlclientdrivers` -> `sqlclientdrivers`
+  - `microsoft` -> `microsoft` (default project `OS`)
+- Before the first read from an Azure DevOps MCP instance in a session, run a
+  harmless read-only identity probe and verify the returned organization or URL:
+  - `csswiki` must return `dev.azure.com/Supportability/...`.
+  - `msdata` must return `dev.azure.com/msdata/...` or
+    `msdata.visualstudio.com/...`.
+  - `sqlclientdrivers` must return `dev.azure.com/sqlclientdrivers/...` or
+    `sqlclientdrivers.visualstudio.com/...`.
+  - `microsoft` must return `dev.azure.com/microsoft/...` or
+    `microsoft.visualstudio.com/...`.
+- If the probe identifies another organization, discard the result and do not
+  continue the requested operation with that instance.
+- For current consolidated Wiki tools, invoke the `wiki` tool with an `action`
+  such as `list_wikis`; do not invent or call legacy names such as
+  `wiki_list_wikis`.
+- Current observed internal mappings may be used only after the identity probe:
+  unnumbered `mcp_azure_devops__*` -> `csswiki`,
+  `mcp_azure_devops3_*` -> `msdata`, and
+  `mcp_azure_devops4_*` -> `sqlclientdrivers`.
+
 ## Script Paths
 
 All scripts are relative to workspace root:

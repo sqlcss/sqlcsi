@@ -1,13 +1,5 @@
 {
-  "servers": {
-    "mssql": {
-      "type": "local",
-      "command": "npx",
-      "args": ["-y", "mssql-mcp-server"],
-      "env": {
-        "MSSQL_CONNECTION_STRING": "Server=localhost;Database=xevent_analyze;User Id=sqlcsi;Password=SqlCsi#2026!;TrustServerCertificate=true"
-      }
-    },
+  "servers": {    
    // npm config set registry https://packagefeedproxy.microsoft.io/npm/
     "csswiki": {
       "type": "stdio",
@@ -56,7 +48,7 @@
     },
     "WinDbg": {
       "type": "stdio",
-      "command": "C:\\Users\\lduan\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.WinDbg.Slow_8wekyb3d8bbwe\\DbgX.Mcp.Proxy.exe",
+      "command": "DbgX.Mcp.Proxy.exe",
       "args": []
     },
     "bluebird-mcp-sql": {
@@ -129,13 +121,7 @@
       "type": "http",
       "url": "https://icm-mcp-prod.azure-api.net/v1/"
     },
-    "diag-perf": {
-      "type": "stdio",
-      "command": "C:\\Program Files\\dotnet\\dotnet.exe",
-      "args": [
-        "C:\\Tools\\diag-perf-ai\\tools\\net10.0\\any\\Microsoft.Diagnostics.Analysis.AI.ModelContextProtocol.dll"
-      ]
-    },
+    
     "wpa": {
       "type": "stdio",
       "command": "C:\\Users\\lduan\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.WindowsPerformanceAnalyzerInternal_g4ype1skzj3jy\\wpa-mcp.exe",
